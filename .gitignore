@@ -1,0 +1,10 @@
+# Rust build output
+/target/
+
+# Tauri-generated configuration schemas
+/gen/schemas/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

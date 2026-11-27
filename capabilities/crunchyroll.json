@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "crunchyroll-window-drag",
+  "description": "Allow dragging, maximizing, and closing the borderless Crunchyroll window.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "core:window:allow-close"
+  ],
+  "remote": {
+    "urls": [
+      "https://crunchyroll.com/**",
+      "https://*.crunchyroll.com/**"
+    ]
+  }
+}
