@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrunchyRust — No se pudo cargar</title>
+    <link rel="stylesheet" href="styles/offline.css" />
+    <script src="scripts/offline.js" defer></script>
+  </head>
+  <body>
+    <header id="titlebar" class="titlebar" data-tauri-drag-region aria-label="Barra de la ventana">
+      <button id="close" type="button" aria-label="Cerrar CrunchyRust" title="Cerrar CrunchyRust">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <h1 id="heading">No se pudo cargar Crunchyroll</h1>
+      <p id="description">Comprueba tu conexión a Internet y vuelve a intentarlo. Si tienes conexión, el servicio podría no estar disponible temporalmente.</p>
+      <button id="retry" type="button">Reintentar</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

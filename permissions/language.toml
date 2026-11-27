@@ -1,0 +1,9 @@
+[[permission]]
+identifier = "allow-remember-language"
+description = "Allow saving the detected Crunchyroll language for the local recovery page."
+commands.allow = ["remember_language"]
+
+[[permission]]
+identifier = "allow-get-saved-language"
+description = "Allow reading the saved language for the startup loading message."
+commands.allow = ["get_saved_language"]

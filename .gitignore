@@ -4,6 +4,9 @@
 # Tauri-generated configuration schemas
 /gen/schemas/
 
+# Local tests and fixtures
+/tests/
+
 # Operating-system metadata
 .DS_Store
 Thumbs.db

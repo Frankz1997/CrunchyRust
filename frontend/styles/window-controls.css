@@ -1,0 +1,176 @@
+/* WebView2 handles window gestures without waiting for the page's JavaScript thread. */
+[data-crunchyrust-drag-header="true"] {
+    app-region: drag;
+}
+[data-crunchyrust-drag-header="true"] :is(a, button, input, select, textarea, label, summary,
+    [contenteditable]:not([contenteditable="false"]),
+    [tabindex]:not([tabindex="-1"]),
+    [role="button"], [role="link"], [role="menuitem"], [role="menu"],
+    [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="option"]) {
+    app-region: no-drag;
+}
+
+.crunchyrust-floating-close {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2147483647;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: rgba(24, 24, 24, 0.88);
+    color: #f2f2f2;
+    cursor: pointer;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+.crunchyrust-floating-close:hover {
+    border-color: #f47521;
+    background: #f47521;
+}
+.crunchyrust-floating-close:focus-visible {
+    outline: 2px solid #f47521;
+    outline-offset: 2px;
+}
+.crunchyrust-floating-close svg {
+    width: 16px;
+    height: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .crunchyrust-floating-close {
+        transition: none;
+    }
+}
+
+[data-crunchyrust-logo-close-container="true"] {
+    --crunchyrust-close-gap: 4px;
+    position: relative;
+    flex: 0 0 var(--crunchyrust-logo-width);
+    overflow: visible;
+    transition: flex-basis 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-crunchyrust-logo-close-container="true"]:hover,
+[data-crunchyrust-logo-close-container="true"]:focus-within {
+    flex-basis: calc(var(--crunchyrust-logo-width) + var(--crunchyrust-close-width) + 2 * var(--crunchyrust-close-gap));
+}
+.crunchyrust-logo-close-logo {
+    position: relative;
+    z-index: 1;
+    transform: translateX(0);
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-crunchyrust-logo-close-container="true"]:hover .crunchyrust-logo-close-logo,
+[data-crunchyrust-logo-close-container="true"]:focus-within .crunchyrust-logo-close-logo {
+    transform: translateX(calc(var(--crunchyrust-close-width) / 2 + var(--crunchyrust-close-gap)));
+}
+.crunchyrust-close-app {
+    position: absolute;
+    top: 50%;
+    left: var(--crunchyrust-close-gap);
+    z-index: 2;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    place-items: center;
+    transform: translate(-8px, -50%) scale(0.82);
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: #f2f2f2;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+        opacity 180ms ease,
+        transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        visibility 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+[data-crunchyrust-logo-close-container="true"]:hover .crunchyrust-close-app,
+[data-crunchyrust-logo-close-container="true"]:focus-within .crunchyrust-close-app {
+    transform: translate(0, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+.crunchyrust-close-app:hover {
+    border-color: #f47521;
+    background: #f47521;
+}
+.crunchyrust-close-app:focus-visible {
+    outline: 2px solid #f47521;
+    outline-offset: 2px;
+}
+.crunchyrust-close-app svg {
+    width: 16px;
+    height: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-crunchyrust-logo-close-container="true"],
+    .crunchyrust-logo-close-logo,
+    .crunchyrust-close-app {
+        transition: none;
+    }
+}
+
+.crunchyrust-history-button {
+    display: inline-flex;
+    width: 36px;
+    min-width: 36px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #f2f2f2;
+    cursor: pointer;
+    line-height: 1;
+    transform: scale(1);
+    transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        transform 120ms ease-out;
+}
+.crunchyrust-history-button:hover {
+    color: #f47521;
+}
+.crunchyrust-history-button:active {
+    transform: scale(0.92);
+    background: rgba(244, 117, 33, 0.18);
+    color: #ff9a50;
+}
+.crunchyrust-history-button:focus-visible {
+    outline: 2px solid #f47521;
+    outline-offset: -2px;
+}
+.crunchyrust-history-button svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    transform: scale(1);
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.crunchyrust-history-button:hover svg {
+    transform: scale(1.28);
+}
+.crunchyrust-history-button:active svg {
+    transform: scale(0.94);
+}
+@media (prefers-reduced-motion: reduce) {
+    .crunchyrust-history-button,
+    .crunchyrust-history-button svg {
+        transition: none;
+    }
+}

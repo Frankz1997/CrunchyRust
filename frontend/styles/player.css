@@ -1,0 +1,47 @@
+html.crunchyrust-watch-mode [class*="app-layout__content"] {
+    position: relative !important;
+    top: calc(-1 * var(--crunchyrust-header-height, 0px)) !important;
+    margin-bottom: calc(-1 * var(--crunchyrust-header-height, 0px)) !important;
+}
+html.crunchyrust-watch-mode .video-player-wrapper {
+    position: relative !important;
+    display: block !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    max-height: 100vh !important;
+    margin: 0 calc((100% - 100vw) / 2) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+html.crunchyrust-watch-mode .video-player-spacer {
+    display: none !important;
+}
+html.crunchyrust-watch-mode #player-container {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+html.crunchyrust-watch-mode .bitmovinplayer-container,
+html.crunchyrust-watch-mode .katamariDesktop {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+html.crunchyrust-watch-mode header .header-content {
+    z-index: 10000 !important;
+    transform: translateY(-100%) !important;
+    transition: transform 180ms ease-out !important;
+}
+html.crunchyrust-watch-mode.crunchyrust-player-header-visible header .header-content {
+    transform: translateY(0) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html.crunchyrust-watch-mode header .header-content {
+        transition: none !important;
+    }
+}

@@ -76,4 +76,20 @@ Then build the app:
 cargo tauri build
 ```
 
+## Project structure
+
+- `src/main.rs`: native window setup, navigation recovery, and saved language preference.
+- `src/frontend.rs`: embeds frontend assets and assembles the injected scripts in dependency order.
+- `frontend/scripts/`: JavaScript grouped by feature: header measurements, loading overlay, player, window controls, language, and offline page.
+- `frontend/styles/`: CSS for the corresponding features and local pages.
+- `frontend/index.html` and `frontend/offline.html`: local startup and recovery pages.
+
+Injected scripts receive their CSS through a scoped `stylesheet` variable supplied by `src/frontend.rs`. The assets are embedded at compile time; no JavaScript framework, Node build step, or external asset files are needed to run the executable. Rebuild after editing an embedded script or stylesheet.
+
+## Development checks
+
+```powershell
+cargo check
+```
+
 Crunchyroll, its trademarks, and its content belong to their respective owners. This project only provides a desktop window for the Crunchyroll website.
